@@ -1,70 +1,204 @@
-# Getting Started with Create React App
+# Flashcards Quiz App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React + Redux application for creating study topics, quizzes, and interactive flip cards. Perfect for studying and memorization.
+
+## Features
+
+- 📚 **Topics**: Organize quizzes by subject or category
+- 📝 **Quizzes**: Create quizzes with multiple flashcards
+- 🎴 **Flashcards**: Interactive cards with front (question) and back (answer)
+- 🔄 **Card Flipping**: Click cards to flip between question and answer
+- 🧭 **Navigation**: Easy routing between topics, quizzes, and cards
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js (v14 or higher)
+- npm or yarn
+
+### Installation
+
+1. Clone the repository:
+```bash
+git clone https://github.com/Ollieadams23/quiz-flashcards-react.git
+cd quiz-flashcards-react
+```
+
+2. Install dependencies:
+```bash
+npm install
+```
+
+3. Start the development server:
+```bash
+npm start
+```
+
+4. Open [http://localhost:3000](http://localhost:3000) in your browser
+
+## How to Use
+
+### Creating a Topic
+1. Navigate to `/topics/new`
+2. Enter a topic name
+3. Choose an icon
+4. Click "Add Topic"
+
+### Creating a Quiz
+1. Navigate to `/quizzes/new`
+2. Enter a quiz name
+3. Select a topic from the dropdown
+4. Click "Add a Card" to add flashcards
+5. Fill in the front (question) and back (answer) for each card
+6. Click "Remove" to delete unwanted cards
+7. Submit the form
+
+### Viewing and Using Flashcards
+1. Go to `/topics` or `/quizzes` to see your content
+2. Click on a quiz to view its cards
+3. Click any card to flip between question and answer
 
 ## Available Scripts
 
-In the project directory, you can run:
-
 ### `npm start`
-
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
-
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Runs the app in development mode at [http://localhost:3000](http://localhost:3000)
 
 ### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Launches the test runner in interactive watch mode
 
 ### `npm run build`
+Builds the app for production to the `build` folder
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Developer Documentation
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Tech Stack
 
-### `npm run eject`
+- **React** - UI library
+- **Redux Toolkit** - State management
+- **React Router** - Client-side routing
+- **uuid** - Unique ID generation
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Project Structure
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```
+src/
+├── app/
+│   ├── App.js           # Main app component
+│   ├── AppLayout.js     # Layout wrapper with navigation
+│   ├── routes.js        # Route path constants
+│   └── store.js         # Redux store configuration
+├── components/
+│   ├── NewQuizForm.js   # Quiz creation form
+│   └── NewTopicForm.js  # Topic creation form
+├── features/
+│   ├── cards/
+│   │   ├── Card.js      # Individual card component
+│   │   └── cardsSlice.js # Cards Redux slice
+│   ├── quizzes/
+│   │   ├── Quiz.js      # Single quiz view
+│   │   ├── Quizzes.js   # All quizzes list
+│   │   └── quizzesSlice.js # Quizzes Redux slice
+│   └── topics/
+│       ├── Topic.js     # Single topic view
+│       ├── Topics.js    # All topics list
+│       └── topicSlice.js # Topics Redux slice
+└── data/
+    └── icons.js         # Available topic icons
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Redux State Structure
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+The application uses a normalized state structure with three slices:
 
-## Learn More
+#### Topics Slice
+```javascript
+{
+  topics: {
+    'topic-id': {
+      id: 'topic-id',
+      name: 'Topic Name',
+      icon: 'icon-url',
+      quizIds: ['quiz-id-1', 'quiz-id-2']
+    }
+  }
+}
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+#### Quizzes Slice
+```javascript
+{
+  quizzes: {
+    'quiz-id': {
+      id: 'quiz-id',
+      name: 'Quiz Name',
+      topicId: 'topic-id',
+      cardIds: ['card-id-1', 'card-id-2']
+    }
+  }
+}
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+#### Cards Slice
+```javascript
+{
+  cards: {
+    'card-id': {
+      id: 'card-id',
+      front: 'Question',
+      back: 'Answer'
+    }
+  }
+}
+```
 
-### Code Splitting
+### Key Concepts
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+**Normalized State**: All entities are stored as objects keyed by ID for O(1) lookup performance.
 
-### Analyzing the Bundle Size
+**Relationships**: 
+- Topics contain `quizIds[]` referencing their quizzes
+- Quizzes contain `topicId` (parent) and `cardIds[]` (children)
+- Cards are independent entities referenced by quizzes
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+**ID Generation**: UUIDs are generated using `uuid` library to ensure uniqueness across all entities.
 
-### Making a Progressive Web App
+### Routes
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+| Path | Component | Description |
+|------|-----------|-------------|
+| `/` | Topics | Home page showing all topics |
+| `/topics` | Topics | All topics list |
+| `/topics/new` | NewTopicForm | Create new topic |
+| `/topics/:topicId` | Topic | View single topic with its quizzes |
+| `/quizzes` | Quizzes | All quizzes list |
+| `/quizzes/new` | NewQuizForm | Create new quiz |
+| `/quizzes/:quizId` | Quiz | View single quiz with flashcards |
 
-### Advanced Configuration
+### Adding New Features
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+#### Adding a New Slice
+1. Create slice file in `src/features/[feature]/[feature]Slice.js`
+2. Define initial state, reducers, and selectors
+3. Export action creators and reducer
+4. Add reducer to `src/app/store.js`
 
-### Deployment
+#### Adding a New Component
+1. Create component in appropriate feature folder
+2. Connect to Redux using `useSelector` and `useDispatch`
+3. Add route in `src/app/App.js` if needed
+4. Update route constants in `src/app/routes.js`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### Contributing
 
-### `npm run build` fails to minify
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature-name`
+3. Commit changes: `git commit -m 'Add feature'`
+4. Push to branch: `git push origin feature-name`
+5. Open a Pull Request
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## License
+
+This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
